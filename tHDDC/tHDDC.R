@@ -5,7 +5,7 @@ catell <- function(d,thres)
   ###### function parameters:
   ###### d: vector containing ordered eigenvalues
   ###### thres: threshold for Catell's scree test
-  dif <- abs(diff(d))
+  dif <- abs(diff(d))/max(abs(diff(d)))
   return(max(which(dif > thres)))
 }
 
