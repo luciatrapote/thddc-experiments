@@ -1,14 +1,23 @@
 ################################################################################
 # SIMULATION EXPERIMENT: tHDDC vs tclust vs rlg
 # Scenario 1: High-Dimensional Clusters (p=200) with Contamination
-            # Intrinsic dimensions for clusters: 3 and 1
-            # Each group has an othogonal matrix
+# Intrinsic dimensions for clusters: 3 and 1
+# Each group has an orthogonal matrix
 ################################################################################
+# This script generates the synthetic simulation results for Scenario 1.
+# Before running the simulation, load either the optimized or the non-optimized
+# tHDDC implementation (tHDDC_paralelizado_foreach) and the parallel version
+# of tclust used in this study.
+#
+# To plot new results, uncomment the plotting block for each desired figure
+# (from library(ggplot2) through print(p1)), then run the entire script.
+# To plot saved results, set the working directory to the folder containing
+# sim_scen_1.RData, run the load() line in the visualization section, and
+# run the desired FIGURE section from its heading, including data preparation.
+# Uncomment its plotting block first. Each figure can be run independently.
 
 library(clue)
 library(tclust)
-library(ggplot2)
-library(patchwork)
 library(doParallel)
 library(doRNG)
 
@@ -217,9 +226,10 @@ for (d in 1:D)
   }
 }
 
-# --- VISUALIZATION HELPERS ---
+# --- VISUALIZATION ---
+# For saved results only, run the following command separately.
+# load("sim_scen_1.RData")
 
-load("~/Simulaciones: Extending tclust to higher dimensions/sim_scen_1.RData")
 
 # -----------------------------------------------------------
 # FIGURE 3 (a)
@@ -246,36 +256,34 @@ df_accuracy$metodo <- factor(
   levels = metodos
 )
 
-library(ggplot2)
-library(patchwork)
-
-p1 <- ggplot(
-  df_accuracy,
-  aes(
-    x = factor(delta),
-    y = accuracy,
-    fill = metodo,
-    colour = metodo
-  )
-) +
-  geom_boxplot(position = position_dodge(width = 0.8)) +
-  labs(
-    title = "",
-    x = "Delta", 
-    y = "Accuracy",
-    fill = "Method",
-    colour = "Method"
-  ) +
-  theme_bw(base_size = 12) +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    plot.title = element_text(hjust = 0.5)
-  )
-
-p1 <- p1 +
-  coord_cartesian(ylim = c(0.47, 1))
-
-p1
+# library(ggplot2)
+# p1 <- ggplot(
+#   df_accuracy,
+#   aes(
+#     x = factor(delta),
+#     y = accuracy,
+#     fill = metodo,
+#     colour = metodo
+#   )
+# ) +
+#   geom_boxplot(position = position_dodge(width = 0.8)) +
+#   labs(
+#     title = "",
+#     x = "Delta", 
+#     y = "Accuracy",
+#     fill = "Method",
+#     colour = "Method"
+#   ) +
+#   theme_bw(base_size = 12) +
+#   theme(
+#     axis.text.x = element_text(angle = 45, hjust = 1),
+#     plot.title = element_text(hjust = 0.5)
+#   )
+#
+# p1 <- p1 +
+#   coord_cartesian(ylim = c(0.47, 1))
+#
+# print(p1)
 
 
 # -----------------------------------------------------------
@@ -313,37 +321,35 @@ df_accuracy$metodo <- factor(
   levels = metodos
 )
 
-library(ggplot2)
-library(patchwork)
-
-p1 <- ggplot(
-  df_accuracy,
-  aes(
-    x = factor(delta),
-    y = accuracy,
-    fill = metodo,
-    colour = metodo
-  )
-) +
-  geom_boxplot(position = position_dodge(width = 0.8)) +
-  labs(
-    title = "",
-    x = "Delta", 
-    y = "Accuracy",
-    fill = "Method",
-    colour = "Method"
-  ) +
-  scale_fill_discrete(labels = labels_metodos) +
-  scale_colour_discrete(labels = labels_metodos) +
-  theme_bw(base_size = 12) +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    plot.title = element_text(hjust = 0.5)
-  )
-
-p1 <- p1 +
-  coord_cartesian(ylim = c(0.5, 1))
-p1
+# library(ggplot2)
+# p1 <- ggplot(
+#   df_accuracy,
+#   aes(
+#     x = factor(delta),
+#     y = accuracy,
+#     fill = metodo,
+#     colour = metodo
+#   )
+# ) +
+#   geom_boxplot(position = position_dodge(width = 0.8)) +
+#   labs(
+#     title = "",
+#     x = "Delta", 
+#     y = "Accuracy",
+#     fill = "Method",
+#     colour = "Method"
+#   ) +
+#   scale_fill_discrete(labels = labels_metodos) +
+#   scale_colour_discrete(labels = labels_metodos) +
+#   theme_bw(base_size = 12) +
+#   theme(
+#     axis.text.x = element_text(angle = 45, hjust = 1),
+#     plot.title = element_text(hjust = 0.5)
+#   )
+#
+# p1 <- p1 +
+#   coord_cartesian(ylim = c(0.5, 1))
+# print(p1)
 
 
 # -----------------------------------------------------------
@@ -393,30 +399,28 @@ df_time$metodo <- factor(
   levels = metodos
 )
 
-library(ggplot2)
-library(patchwork)
-
-p1 <- ggplot(df_time, aes(x = factor(delta), y = accuracy, fill = metodo, colour=metodo)) +
-  geom_boxplot(position = position_dodge(width = 0.8)) +
-  labs(
-    title = "",
-    x = "Delta", 
-    y = "Time",
-    fill = "Method",
-    colour = "Method"
-  ) +
-  scale_fill_discrete(labels = labels_metodos) +
-  scale_colour_discrete(labels = labels_metodos) +
-  theme_bw(base_size = 12) +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    plot.title = element_text(hjust = 0.5)
-  )
-
-p1 <- p1 +
-  coord_cartesian(ylim = c(6.5, 9.5))
-
-p1
+# library(ggplot2)
+# p1 <- ggplot(df_time, aes(x = factor(delta), y = accuracy, fill = metodo, colour=metodo)) +
+#   geom_boxplot(position = position_dodge(width = 0.8)) +
+#   labs(
+#     title = "",
+#     x = "Delta", 
+#     y = "Time",
+#     fill = "Method",
+#     colour = "Method"
+#   ) +
+#   scale_fill_discrete(labels = labels_metodos) +
+#   scale_colour_discrete(labels = labels_metodos) +
+#   theme_bw(base_size = 12) +
+#   theme(
+#     axis.text.x = element_text(angle = 45, hjust = 1),
+#     plot.title = element_text(hjust = 0.5)
+#   )
+#
+# p1 <- p1 +
+#   coord_cartesian(ylim = c(6.5, 9.5))
+#
+# print(p1)
 
 
 # -----------------------------------------------------------
@@ -463,43 +467,45 @@ for (d in 1:D) {
 }
 
 
-ggplot(df, aes(x = factor(delta), y = error,
-               fill = metodo, colour = metodo)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "black", size = 0.5)+
-  geom_boxplot(position = position_dodge(width = 0.8)) +
-  scale_fill_discrete(
-    name = "Method",
-    labels = c(
-      expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
-      expression(tHDDC~~q[ini]==1),
-      expression(tHDDC~~q[ini]==3),
-      expression(tHDDC~~q[ini]==5)
-    )
-  ) +
-  scale_colour_discrete(
-    name = "Method",
-    labels = c(
-      expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
-      expression(tHDDC~~q[ini]==1),
-      expression(tHDDC~~q[ini]==3),
-      expression(tHDDC~~q[ini]==5)
-    )
-  ) +
-  labs(
-    title = "",
-    x = "Delta",
-    y = "Dimension"
-  ) +
-  theme_bw(base_size = 12) +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    plot.title = element_text(hjust = 0.5)
-  )+
-  scale_y_continuous(
-    breaks = seq(-2, 10, by = 2),
-    labels = seq(1, 13, by = 2)
-  ) +
-  coord_cartesian(ylim = c(-2, 2))
+# library(ggplot2)
+# p1 <- ggplot(df, aes(x = factor(delta), y = error,
+#                fill = metodo, colour = metodo)) +
+#   geom_hline(yintercept = 0, linetype = "dashed", color = "black", size = 0.5)+
+#   geom_boxplot(position = position_dodge(width = 0.8)) +
+#   scale_fill_discrete(
+#     name = "Method",
+#     labels = c(
+#       expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
+#       expression(tHDDC~~q[ini]==1),
+#       expression(tHDDC~~q[ini]==3),
+#       expression(tHDDC~~q[ini]==5)
+#     )
+#   ) +
+#   scale_colour_discrete(
+#     name = "Method",
+#     labels = c(
+#       expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
+#       expression(tHDDC~~q[ini]==1),
+#       expression(tHDDC~~q[ini]==3),
+#       expression(tHDDC~~q[ini]==5)
+#     )
+#   ) +
+#   labs(
+#     title = "",
+#     x = "Delta",
+#     y = "Dimension"
+#   ) +
+#   theme_bw(base_size = 12) +
+#   theme(
+#     axis.text.x = element_text(angle = 45, hjust = 1),
+#     plot.title = element_text(hjust = 0.5)
+#   )+
+#   scale_y_continuous(
+#     breaks = seq(-2, 10, by = 2),
+#     labels = seq(1, 13, by = 2)
+#   ) +
+#   coord_cartesian(ylim = c(-2, 2))
+# print(p1)
 
 
 # -----------------------------------------------------------
@@ -546,43 +552,45 @@ for (d in 1:D) {
 }
 
 
-ggplot(df, aes(x = factor(delta), y = error,
-               fill = metodo, colour = metodo)) +
-  geom_hline(yintercept = 0, linetype = "dashed", color = "black", size = 0.5)+
-  geom_boxplot(position = position_dodge(width = 0.8)) +
-  scale_fill_discrete(
-    name = "Method",
-    labels = c(
-      expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
-      expression(tHDDC~~q[ini]==1),
-      expression(tHDDC~~q[ini]==2),
-      expression(tHDDC~~q[ini]==3)
-    )
-  ) +
-  scale_colour_discrete(
-    name = "Method",
-    labels = c(
-      expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
-      expression(tHDDC~~q[ini]==1),
-      expression(tHDDC~~q[ini]==2),
-      expression(tHDDC~~q[ini]==3)
-    )
-  ) +
-  labs(
-    title = "",
-    x = "Delta",
-    y = "Dimension"
-  ) +
-  theme_bw(base_size = 12) +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    plot.title = element_text(hjust = 0.5)
-  )+
-  scale_y_continuous(
-    breaks = seq(-2, 10, by = 2),
-    labels = seq(-1, 11, by = 2)
-  ) +
-  coord_cartesian(ylim = c(-2, 2))
+# library(ggplot2)
+# p1 <- ggplot(df, aes(x = factor(delta), y = error,
+#                fill = metodo, colour = metodo)) +
+#   geom_hline(yintercept = 0, linetype = "dashed", color = "black", size = 0.5)+
+#   geom_boxplot(position = position_dodge(width = 0.8)) +
+#   scale_fill_discrete(
+#     name = "Method",
+#     labels = c(
+#       expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
+#       expression(tHDDC~~q[ini]==1),
+#       expression(tHDDC~~q[ini]==2),
+#       expression(tHDDC~~q[ini]==3)
+#     )
+#   ) +
+#   scale_colour_discrete(
+#     name = "Method",
+#     labels = c(
+#       expression(tHDDC~~"(" * 3 * "," * 1 * ")"),
+#       expression(tHDDC~~q[ini]==1),
+#       expression(tHDDC~~q[ini]==2),
+#       expression(tHDDC~~q[ini]==3)
+#     )
+#   ) +
+#   labs(
+#     title = "",
+#     x = "Delta",
+#     y = "Dimension"
+#   ) +
+#   theme_bw(base_size = 12) +
+#   theme(
+#     axis.text.x = element_text(angle = 45, hjust = 1),
+#     plot.title = element_text(hjust = 0.5)
+#   )+
+#   scale_y_continuous(
+#     breaks = seq(-2, 10, by = 2),
+#     labels = seq(-1, 11, by = 2)
+#   ) +
+#   coord_cartesian(ylim = c(-2, 2))
+# print(p1)
 
 
 
