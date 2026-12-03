@@ -1,0 +1,1 @@
+*.[Rr][Dd][Aa][Tt][Aa] filter=lfs diff=lfs merge=lfs -text
